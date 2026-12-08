@@ -1,0 +1,214 @@
+{
+  "schema": "paper-puppet.stage-sample",
+  "version": 1,
+  "id": "paper-puppet-group-photo",
+  "title": "纸偶片场的合影授权",
+  "savedAs": "可编辑样本",
+  "stage": {
+    "location": "纸偶片场 · 后台合影区",
+    "scene": "接触印样只剩一张：两位来宾戴同一张脸谱，面具的眼片与嘴形可拆。",
+    "backdrop": {
+      "paper": "kraft",
+      "lamps": [
+        "warm-top-left",
+        "cool-back-right"
+      ],
+      "set": "后台合影区：折幕、木台、挂起的脸谱"
+    }
+  },
+  "puppets": [
+    {
+      "id": "guestA",
+      "label": "来宾甲",
+      "role": "来宾",
+      "jointed": [
+        "neck",
+        "waist",
+        "elbows",
+        "wrists"
+      ],
+      "faceplate": "脸谱·笑面客",
+      "removable": {
+        "mouth": "笑口嘴形",
+        "eyes": "弯月眼片"
+      },
+      "marks": [
+        "矮个",
+        "圆肩",
+        "指节粉笔灰"
+      ]
+    },
+    {
+      "id": "guestB",
+      "label": "来宾乙",
+      "role": "来宾",
+      "jointed": [
+        "neck",
+        "waist",
+        "elbows",
+        "wrists"
+      ],
+      "faceplate": "脸谱·笑面客",
+      "removable": {
+        "mouth": "笑口嘴形",
+        "eyes": "弯月眼片"
+      },
+      "marks": [
+        "高个",
+        "左手腕布条",
+        "鞋跟磨偏"
+      ]
+    },
+    {
+      "id": "photographer",
+      "label": "摄影员",
+      "role": "摄影员",
+      "jointed": [
+        "shoulders",
+        "wrists"
+      ],
+      "prop": "接触印样 1 张"
+    }
+  ],
+  "opening": {
+    "title": "纸偶片场的合影授权",
+    "location": "纸偶片场 · 后台合影区",
+    "scene": "接触印样只剩一张：两位来宾戴同一张脸谱，面具的眼片与嘴形可拆。",
+    "lines": [
+      {
+        "who": "旁白",
+        "text": "台侧的接触印样只剩一张。两位来宾戴的是同一张脸谱。"
+      },
+      {
+        "who": "家长",
+        "text": "合影可以，但只发到班级相册。"
+      },
+      {
+        "who": "剧团",
+        "text": "我们上宣传海报，会裁走遮挡。"
+      },
+      {
+        "who": "摄影员",
+        "text": "眼片和嘴形能拆。先辨角色，还是先辨本人——材料只有一份。"
+      }
+    ],
+    "editable": [
+      {
+        "key": "title",
+        "label": "标题",
+        "value": "纸偶片场的合影授权"
+      },
+      {
+        "key": "location",
+        "label": "地点",
+        "value": "纸偶片场 · 后台合影区"
+      },
+      {
+        "key": "consentScope",
+        "label": "家长同意范围",
+        "value": "仅班级相册"
+      },
+      {
+        "key": "requestScope",
+        "label": "剧团索取范围",
+        "value": "宣传海报（裁切版）"
+      },
+      {
+        "key": "print",
+        "label": "唯一印件",
+        "value": "接触印样 1 张"
+      },
+      {
+        "key": "mask",
+        "label": "可拆面具",
+        "value": "眼片 + 嘴形（一张脸谱）"
+      },
+      {
+        "key": "deadline",
+        "label": "发布期限",
+        "value": "30 天"
+      },
+      {
+        "key": "visibility",
+        "label": "可见人群",
+        "value": "班级相册"
+      },
+      {
+        "key": "lod",
+        "label": "可辨认程度",
+        "value": "需可辨认面孔"
+      }
+    ],
+    "printSizes": {
+      "A": {
+        "id": "A",
+        "label": "A5",
+        "widthMm": 148,
+        "heightMm": 210
+      },
+      "B": {
+        "id": "B",
+        "label": "A3",
+        "widthMm": 297,
+        "heightMm": 420
+      }
+    }
+  },
+  "editableFields": [
+    {
+      "key": "title",
+      "label": "标题",
+      "value": "纸偶片场的合影授权"
+    },
+    {
+      "key": "location",
+      "label": "地点",
+      "value": "纸偶片场 · 后台合影区"
+    },
+    {
+      "key": "consentScope",
+      "label": "家长同意范围",
+      "value": "仅班级相册"
+    },
+    {
+      "key": "requestScope",
+      "label": "剧团索取范围",
+      "value": "宣传海报（裁切版）"
+    },
+    {
+      "key": "print",
+      "label": "唯一印件",
+      "value": "接触印样 1 张"
+    },
+    {
+      "key": "mask",
+      "label": "可拆面具",
+      "value": "眼片 + 嘴形（一张脸谱）"
+    },
+    {
+      "key": "deadline",
+      "label": "发布期限",
+      "value": "30 天"
+    },
+    {
+      "key": "visibility",
+      "label": "可见人群",
+      "value": "班级相册"
+    },
+    {
+      "key": "lod",
+      "label": "可辨认程度",
+      "value": "需可辨认面孔"
+    }
+  ],
+  "constraints": {
+    "consentScope": "class_album",
+    "requestScope": "troupe_promo",
+    "materialsShared": true,
+    "printsAvailable": 1,
+    "sizes": [
+      "A5",
+      "A3"
+    ]
+  }
+}

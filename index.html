@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>纸偶片场的合影授权</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">紙</span>
+      <div class="brand-text">
+        <h1 id="sceneTitle">纸偶片场的合影授权</h1>
+        <p id="variantLine">唯一接触印样 · 眼片与嘴形可拆</p>
+      </div>
+      <span class="variant-badge" id="variantBadge">原版</span>
+    </div>
+    <nav class="top-actions" aria-label="样本与材料">
+      <button class="btn ghost" id="openEditor" type="button">打开纸偶动画编辑器</button>
+      <button class="btn ghost" id="saveSample" type="button">存为可编辑样本</button>
+      <button class="btn ghost" id="openLibrary" type="button">样本库</button>
+      <button class="btn ghost" id="openMaterials" type="button">材料回看</button>
+      <button class="btn ghost" id="lateVariant" type="button">另存延迟交接版</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="stage-panel" aria-label="纸偶片场">
+      <div class="stage-head">
+        <div>
+          <p class="kicker">纸偶片场 · 后台合影区</p>
+          <h2>两位来宾戴同一张脸谱</h2>
+        </div>
+        <div class="stage-tools">
+          <button class="btn small" id="trialToggle" type="button" aria-pressed="false">眼口试玩</button>
+          <button class="btn small ghost" id="resetStage" type="button">复位试玩</button>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <div id="stageArea" class="stage-area"></div>
+        <div class="stage-led" id="stageLed" aria-live="polite">接触印样：1 张 · 材料：眼片 1 副 / 嘴形 1 份</div>
+      </div>
+      <div class="stage-note" id="stageNote">
+        两位来宾的脸谱相同。可辨认的是身体记号（身高、肩线、腕上布条、鞋跟），不是脸。
+      </div>
+      <div class="contact-row">
+        <div class="contact-card">
+          <div class="contact-head">
+            <span class="tiny">唯一接触印样</span>
+            <span class="tag" id="contactTag">遮挡未揭</span>
+          </div>
+          <div id="contactPrint" class="contact-body"></div>
+          <div class="contact-foot" id="contactFoot">先辨角色，会消耗辨本人所需的材料。</div>
+        </div>
+        <div class="mask-tray">
+          <span class="tiny">可拆面具 · 备选</span>
+          <div class="tray-grid" id="maskTray"></div>
+          <div class="tray-hint">试玩替换只改面具外观，不进入正式辨识。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck" aria-label="授权台">
+      <div class="deck-head">
+        <p class="kicker">授权台</p>
+        <h2>先辨，改限，拼件，签条，结算</h2>
+      </div>
+      <ol class="stepper" id="stepNav"></ol>
+      <div class="step-content" id="stepContent"></div>
+      <footer class="deck-foot">
+        <div class="verdict" id="verdictBox" aria-live="polite"></div>
+        <div class="settle-row">
+          <button class="btn primary" id="settleBtn" type="button">结算并核查发布结果</button>
+          <span class="tiny" id="settleHint">需两种尺寸印件、签条与一次辨识。</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <aside class="drawer" id="editorDrawer" aria-label="纸偶动画编辑器" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>纸偶动画编辑器</h3>
+      <button class="icon-btn" data-close="editorDrawer" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-note">载入开场样本做可编辑底本。改动只影响当前这一版的分镜与台词。</p>
+      <div id="editorFields" class="editor-fields"></div>
+      <div class="drawer-actions">
+        <button class="btn" id="editorLoad" type="button">载入开场样本</button>
+        <button class="btn primary" id="editorSave" type="button">保存为样本</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="libraryDrawer" aria-label="样本库" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>样本库</h3>
+      <button class="icon-btn" data-close="libraryDrawer" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-note">「纸偶片场的合影授权」的开场已存为可编辑样本。预设版与原版分开保存。</p>
+      <div id="libraryList" class="library-list"></div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="materialsDrawer" aria-label="材料回看" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>材料回看</h3>
+      <button class="icon-btn" data-close="materialsDrawer" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-note">交件者可以回看这场合影授权用过哪份材料：眼片、嘴形、接触印样与两版印件。</p>
+      <div id="materialsList" class="materials-list"></div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
